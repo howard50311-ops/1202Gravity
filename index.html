@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="1202 重力實驗紀錄：CG-6 相對重力測量、閉合迴圈、潮汐改正與儀器漂移。">
+<title>1202 重力實驗紀錄</title><style>
+:root{color-scheme:light;--ink:#17212b;--muted:#617080;--line:#dce3e9;--paper:#f5f7f9;--blue:#245b83}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 system-ui,-apple-system,"Noto Sans TC",sans-serif}
+header{background:linear-gradient(130deg,#102f46,#28658a);color:white;padding:64px 22px 52px}header>div,main,footer{max-width:980px;margin:auto}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;opacity:.8}h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.2;margin:.5rem 0}header p{max-width:700px;color:#e2edf4}
+main{padding:30px 18px 60px}.notice{border:1px solid #e6d4a5;background:#fff9e9;border-radius:12px;padding:14px 18px;margin-bottom:24px}
+section{background:white;border:1px solid var(--line);border-radius:14px;padding:24px;margin:18px 0;box-shadow:0 3px 14px #17212b08}
+h2{font-size:1.35rem;margin:0 0 12px;color:#1d4d6c}h3{font-size:1.05rem;margin:18px 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.tile{background:#f3f7fa;border-radius:10px;padding:16px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0}.node{padding:8px 14px;border:1px solid #9bb7ca;border-radius:9px;background:#f1f7fb;font-weight:650}.arrow{color:var(--blue);font-weight:700}
+code{background:#edf2f5;padding:2px 6px;border-radius:5px}li{padding:3px 0}.muted{color:var(--muted)}footer{padding:0 18px 38px;color:var(--muted);font-size:.9rem}
+a{color:#17628e} @media(max-width:600px){header{padding:44px 20px 36px}section{padding:19px}}
+</style></head><body>
+<header><div><div class="eyebrow">1202 Gravity Experiment</div><h1>重力實驗紀錄</h1><p>以 Scintrex CG-6 AUTOGRAV 相對重力儀為核心，規劃閉合迴圈與定時回測，觀察重力隨時間的變化，並評估潮汐效應與儀器漂移。</p></div></header>
+<main><div class="notice"><strong>資料狀態提醒：</strong>本網站依專案討論整理為初版紀錄，並非正式實驗計畫或實測成果。尚未取得的測站座標、原始讀數、儀器序號與校正參數均列為待補。</div>
+<section><h2>01｜實驗目的</h2><p>透過固定測站、閉合觀測與重複回測，建立同一測站的重力時間序列。核心不是只比較不同位置的重力差，而是經過設定時間間隔後回到同一點，追蹤讀值的時間變化。</p><div class="grid"><div class="tile"><strong>閉合迴圈</strong><br>每輪觀測返回起始基點，檢查迴圈一致性。</div><div class="tile"><strong>定時回測</strong><br>間隔一段時間再次觀測同一測站，建立時間序列。</div><div class="tile"><strong>改正與分析</strong><br>評估潮汐、儀器漂移及環境因素的影響。</div></div></section>
+<section><h2>02｜儀器概述</h2><h3>Scintrex CG-6 AUTOGRAV</h3><p>本專案討論使用數位式相對重力儀 CG-6，量測測站間的相對重力變化。儀器讀值不可直接當作已完成所有改正的絕對重力值；需確認輸出欄位、單位、校正係數及操作規範。</p><p class="muted">設備成本曾在討論中估計約新臺幣 400 多萬元；實際報價、配備與採購規格仍以正式文件為準。</p></section>
+<section><h2>03｜閉合迴圈與定時回測</h2><p>示意測站路線：</p><div class="flow"><span class="node">A 起始基點</span><span class="arrow">→</span><span class="node">B</span><span class="arrow">→</span><span class="node">C</span><span class="arrow">→</span><span class="node">A 回到基點</span></div><p>經過設定時間後，再次觀測 A，或重複完整迴圈。比較 A 在不同時刻的讀值，並將觀測時間與迴圈順序完整保存。</p><h3>每站建議紀錄</h3><ul><li>測站代碼、名稱、座標系統、座標與高程</li><li>日期、精確觀測時間及時區</li><li>儀器識別資訊、操作人員、架設與整平狀況</li><li>原始讀值、重複讀值、儀器狀態與品質指標</li><li>天候、地面振動、交通干擾及異常註記</li><li>進站／離站時間與迴圈順序</li></ul></section>
+<section><h2>04｜地球潮汐效應</h2><p>重力觀測值會隨時間受到地球固體潮等潮汐效應影響。若不同測站的觀測時間不同，潮汐訊號可能混入測站間重力差或時間變化。</p><ol><li>保存每筆觀測的精確時間，並統一時間標準。</li><li>使用適當潮汐模型，依觀測時間與測站位置計算改正量。</li><li>記錄模型名稱、版本、參數及改正正負號慣例。</li><li>比較改正前後結果，評估潮汐對觀測的影響。</li></ol><p class="muted">是否需加入海潮負載、大氣壓力、地下水等改正，應依測區與精度需求評估。</p></section>
+<section><h2>05｜儀器漂移與品質控制</h2><p>相對重力儀可能存在隨時間變化的儀器漂移。閉合迴圈與同站重複觀測可協助估計漂移及檢查資料一致性，但閉合差也可能包含潮汐或真實重力變化。</p><ol><li>檢查原始資料、重複讀值及品質指標。</li><li>利用迴圈閉合資料評估漂移。</li><li>依觀測設計與資料特性選擇漂移模型，不預設一定為線性。</li><li>進行潮汐及其他必要改正，清楚記錄順序與參數。</li><li>保留原始值、各項改正量與最終成果，確保可追溯。</li></ol></section>
+<section><h2>06｜資料處理架構</h2><div class="grid"><div class="tile"><strong>Raw｜原始資料</strong><br>保存儀器原始輸出，不覆寫。</div><div class="tile"><strong>QC｜品質檢核</strong><br>格式統一、異常標記、品質篩選。</div><div class="tile"><strong>Corrections｜改正量</strong><br>漂移、潮汐及其他環境改正。</div><div class="tile"><strong>Processed｜處理成果</strong><br>改正後重力觀測成果。</div><div class="tile"><strong>Analysis｜分析</strong><br>時間序列、閉合差、測站差值與不確定度。</div></div></section>
+<section><h2>07｜待補資料</h2><ul><li>CG-6 完整型號、序號、韌體版本與配件</li><li>正式設備報價及採購規格</li><li>測站清單、座標系統、座標與高程</li><li>迴圈路線、測站順序及回測時間間隔</li><li>每站觀測次數、觀測時間與品質門檻</li><li>儀器原始資料格式及欄位定義</li><li>潮汐模型、漂移估計方法與閉合差允收標準</li><li>精度目標、不確定度預算及成果格式</li><li>外業安全、交通與場地許可安排</li></ul></section>
+<section><h2>08｜專案資源</h2><p>完整文件與後續版本請至 GitHub Repository 查看：<a href="https://github.com/howard50311-ops/1202Gravity">howard50311-ops / 1202Gravity</a>。</p><p class="muted">本頁為初版摘要。後續可補入正式實驗計畫、儀器手冊、現場照片、原始觀測檔與分析程式。</p></section></main>
+<footer>1202 重力實驗紀錄｜初版網站 · 2026-12-02</footer></body></html>
